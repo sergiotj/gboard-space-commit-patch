@@ -32,6 +32,11 @@ space, so space still types a plain space there.
 ## Patch list
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/sergiotj/gboard-space-commit-patch/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Gboard**](PATCHES.md#gboard-comgoogleandroidinputmethodlatin) | 1 | `18.8.3.1022711984-release-arm64-v8a` | [`com.google.android.inputmethod.latin`](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) |
 <!-- PATCHES_END -->
 
 ## How it works
