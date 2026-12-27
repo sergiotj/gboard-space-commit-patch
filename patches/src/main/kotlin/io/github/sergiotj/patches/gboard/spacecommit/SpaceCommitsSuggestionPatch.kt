@@ -81,6 +81,17 @@ val spaceCommitsSuggestionPatch = bytecodePatch(
             }
         } ?: throw PatchException("Candidate list field not found in ${supplier.type}")
 
+        // The candidate list field is package-private and LatinIme is in another package,
+        // so make it public or the runtime throws IllegalAccessError when the helper reads it.
+        mutableClassDefBy(supplier.type).fields
+            .first { it.name == candidateListField.name && it.type == "Ljava/util/List;" }
+            .apply {
+                setAccessFlags(
+                    (accessFlags and (AccessFlags.PRIVATE.value or AccessFlags.PROTECTED.value).inv()) or
+                        AccessFlags.PUBLIC.value,
+                )
+            }
+
         val held = "${latinIme.type}->${heldCandidateField.name}:$candidateType"
         val supplierRef = "${latinIme.type}->${supplierField.name}:${supplier.type}"
         val listRef = "${supplier.type}->${candidateListField.name}:Ljava/util/List;"
