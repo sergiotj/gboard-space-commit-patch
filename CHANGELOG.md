@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/sergiotj/gboard-space-commit-patch/compare/v1.0.1...v1.1.0) (2026-12-27)
+
+### ✨ New Features
+
+* Add a switch in Text correction settings to turn it on or off ([1100a3d](https://github.com/sergiotj/gboard-space-commit-patch/commit/1100a3d96059fc2a639427b12455ae5dc8b385bd))
+
 ## [1.0.1](https://github.com/sergiotj/gboard-space-commit-patch/compare/v1.0.0...v1.0.1) (2026-12-27)
 
 ### 🐛 Bug Fixes

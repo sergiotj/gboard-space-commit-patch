@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.1** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,6 @@
 
 | Patch | Details |
 |---|---|
-| **Space commits suggestion** | Makes the spacebar commit the middle suggestion like SwiftKey does, instead of only autocorrecting when Gboard is confident. Next-word predictions are never committed by space. |
+| **Space commits suggestion** | Makes the spacebar commit the middle suggestion like SwiftKey does, instead of only autocorrecting when Gboard is confident. Next-word predictions are never committed by space. Can be turned off in Gboard Settings → Text correction. |
 
 ---
