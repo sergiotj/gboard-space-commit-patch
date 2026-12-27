@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/sergiotj/gboard-space-commit-patch/compare/v1.0.0...v1.0.1) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* Crash on space from inaccessible suggestion list field ([1c86fa3](https://github.com/sergiotj/gboard-space-commit-patch/commit/1c86fa32100222b524bc7a016bd0a39299e15b1e))
+
 ## 1.0.0 (2026-12-26)
 
 ### ✨ New Features
