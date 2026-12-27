@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/sergiotj/gboard-space-commit-patch/compare/v1.1.0...v1.2.0) (2026-12-27)
+
+### ✨ New Features
+
+* Add optional Make debuggable patch for troubleshooting ([199c5b2](https://github.com/sergiotj/gboard-space-commit-patch/commit/199c5b260c8dec25feb3dcdfff061a49db6467f0))
+
 ## [1.1.0](https://github.com/sergiotj/gboard-space-commit-patch/compare/v1.0.1...v1.1.0) (2026-12-27)
 
 ### ✨ New Features
