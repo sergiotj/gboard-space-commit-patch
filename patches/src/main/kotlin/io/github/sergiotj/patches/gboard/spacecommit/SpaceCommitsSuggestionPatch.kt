@@ -21,10 +21,13 @@ val spaceCommitsSuggestionPatch = bytecodePatch(
     name = "Space commits suggestion",
     description = "Makes the spacebar commit the middle suggestion like SwiftKey does, " +
         "instead of only autocorrecting when Gboard is confident. " +
-        "Next-word predictions are never committed by space.",
+        "Next-word predictions are never committed by space. " +
+        "Can be turned off in Gboard Settings → Text correction.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(spaceCommitSettingsPatch)
 
     execute {
         val keyHandler = LatinImeKeyHandlerFingerprint.method
@@ -92,6 +95,12 @@ val spaceCommitsSuggestionPatch = bytecodePatch(
                 )
             }
 
+        // A Context to read the on/off switch: LatinIme's superclass (AbstractIme) keeps one.
+        val imeBase = classDefBy(latinIme.superclass!!)
+        val contextField = imeBase.fields.singleOrNull { it.type == "Landroid/content/Context;" }
+            ?: throw PatchException("Context field not found in ${imeBase.type}")
+        val contextRef = "${imeBase.type}->${contextField.name}:Landroid/content/Context;"
+
         val held = "${latinIme.type}->${heldCandidateField.name}:$candidateType"
         val supplierRef = "${latinIme.type}->${supplierField.name}:${supplier.type}"
         val listRef = "${supplier.type}->${candidateListField.name}:Ljava/util/List;"
@@ -110,6 +119,16 @@ val spaceCommitsSuggestionPatch = bytecodePatch(
                 move-result v0
                 const/16 v1, $KEYCODE_SPACE
                 if-ne v0, v1, :done
+
+                iget-object v0, p0, $contextRef
+                if-eqz v0, :done
+                invoke-static {v0}, Landroid/preference/PreferenceManager;->getDefaultSharedPreferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+                move-result-object v0
+                const-string v1, "$SPACE_COMMIT_PREF_KEY"
+                const/4 v2, 0x1
+                invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+                move-result v0
+                if-eqz v0, :done
 
                 iget-object v0, p0, $held
                 if-nez v0, :done

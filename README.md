@@ -24,6 +24,8 @@ When you press space while typing a word, the best suggestion (the middle one) i
 as if you had tapped it. Next-word predictions shown after a finished word are never committed by
 space, so space still types a plain space there.
 
+- Turn it on or off any time in Gboard **Settings → Text correction → Space commits suggestion**.
+  The change applies straight away, no need to repatch.
 - Tested on Gboard `18.8.3.1022711984` (arm64-v8a).
 - Finds Gboard code by its structure and by strings that survive obfuscation, not by obfuscated
   names, so it should keep working on newer Gboard versions without updates. If a future Gboard
